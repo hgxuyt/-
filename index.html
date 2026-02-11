@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Типы данных JavaScript - Демонстрация</title>
+    <style>
+        /* CSS стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .type-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .type-title {
+            font-size: 1.5em;
+            color: #2d3748;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .demo-area {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .value-display {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            word-break: break-word;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin: 10px 5px 0 0;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .console-output {
+            background: #2d3748;
+            color: #68d391;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin-top: 30px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #48bb78;
+            color: white;
+            border-radius: 5px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Типы данных JavaScript</h1>
+        
+        <div class="type-grid">
+            <!-- String -->
+            <div class="type-card">
+                <div class="type-title">
+                    String (Строка)
+                    <span class="type-badge">typeof: string</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Примеры:</strong></p>
+                    <div class="value-display" id="stringDisplay">'Привет, мир!'</div>
+                    <button onclick="demoTypes.showStringExample()">Показать пример</button>
+                    <button onclick="demoTypes.stringOperations()">Операции</button>
+                </div>
+            </div>
+
+            <!-- Number -->
+            <div class="type-card">
+                <div class="type-title">
+                    Number (Число)
+                    <span class="type-badge">typeof: number</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Примеры:</strong></p>
+                    <div class="value-display" id="numberDisplay">42</div>
+                    <button onclick="demoTypes.showNumberExample()">Показать пример</button>
+                    <button onclick="demoTypes.numberOperations()">Операции</button>
+                </div>
+            </div>
+
+            <!-- Boolean -->
+            <div class="type-card">
+                <div class="type-title">
+                    Boolean (Логический)
+                    <span class="type-badge">typeof: boolean</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Примеры:</strong></p>
+                    <div class="value-display" id="booleanDisplay">true</div>
+                    <button onclick="demoTypes.showBooleanExample()">Показать пример</button>
+                    <button onclick="demoTypes.booleanOperations()">Операции</button>
+                </div>
+            </div>
+
+            <!-- Undefined -->
+            <div class="type-card">
+                <div class="type-title">
+                    Undefined
+                    <span class="type-badge">typeof: undefined</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="undefinedDisplay">undefined</div>
+                    <button onclick="demoTypes.showUndefinedExample()">Показать пример</button>
+                </div>
+            </div>
+
+            <!-- Null -->
+            <div class="type-card">
+                <div class="type-title">
+                    Null
+                    <span class="type-badge">typeof: object</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="nullDisplay">null</div>
+                    <button onclick="demoTypes.showNullExample()">Показать пример</button>
+                </div>
+            </div>
+
+            <!-- Object -->
+            <div class="type-card">
+                <div class="type-title">
+                    Object (Объект)
+                    <span class="type-badge">typeof: object</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="objectDisplay">{name: "Анна", age: 25}</div>
+                    <button onclick="demoTypes.showObjectExample()">Показать пример</button>
+                    <button onclick="demoTypes.objectOperations()">Операции</button>
+                </div>
+            </div>
+
+            <!-- Array -->
+            <div class="type-card">
+                <div class="type-title">
+                    Array (Массив)
+                    <span class="type-badge">typeof: object</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="arrayDisplay">[1, 2, 3, 4, 5]</div>
+                    <button onclick="demoTypes.showArrayExample()">Показать пример</button>
+                    <button onclick="demoTypes.arrayOperations()">Операции</button>
+                </div>
+            </div>
+
+            <!-- Function -->
+            <div class="type-card">
+                <div class="type-title">
+                    Function (Функция)
+                    <span class="type-badge">typeof: function</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="functionDisplay">function sum(a, b) { return a + b; }</div>
+                    <button onclick="demoTypes.showFunctionExample()">Показать пример</button>
+                </div>
+            </div>
+
+            <!-- Symbol -->
+            <div class="type-card">
+                <div class="type-title">
+                    Symbol (Символ)
+                    <span class="type-badge">typeof: symbol</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="symbolDisplay">Symbol('id')</div>
+                    <button onclick="demoTypes.showSymbolExample()">Показать пример</button>
+                </div>
+            </div>
+
+            <!-- BigInt -->
+            <div class="type-card">
+                <div class="type-title">
+                    BigInt
+                    <span class="type-badge">typeof: bigint</span>
+                </div>
+                <div class="demo-area">
+                    <p><strong>Пример:</strong></p>
+                    <div class="value-display" id="bigIntDisplay">9007199254740991n</div>
+                    <button onclick="demoTypes.showBigIntExample()">Показать пример</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Консоль вывода -->
+        <div class="console-output" id="console">
+            <p style="color: #a0aec0; margin-bottom: 10px;">📟 Консоль вывода:</p>
+            <div id="consoleContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ПРАВИЛЬНАЯ СТРУКТУРА ПРОГРАММЫ
+        // ============================================
+
+        // 1. ГЛОБАЛЬНЫЕ КОНСТАНТЫ И НАСТРОЙКИ
+        const APP_NAME = 'JavaScript Types Demo';
+        const APP_VERSION = '1.0.0';
+        const AUTHOR = 'Демонстрация типов данных';
+
+        // 2. КЛАСС ДЛЯ РАБОТЫ С ТИПАМИ ДАННЫХ
+        class DataTypesDemo {
+            constructor() {
+                this.consoleElement = document.getElementById('consoleContent');
+                this.init();
+            }
+
+            // Приватный метод для вывода в консоль
+            #log(message, value, type) {
+                const logEntry = document.createElement('div');
+                logEntry.style.marginBottom = '8px';
+                logEntry.style.padding = '5px';
+                logEntry.style.borderBottom = '1px solid #4a5568';
+                
+                let typeColor = '#68d391';
+                switch(type) {
+                    case 'string': typeColor = '#fbbf6e'; break;
+                    case 'number': typeColor = '#9f7aea'; break;
+                    case 'boolean': typeColor = '#fc8181'; break;
+                    case 'object': typeColor = '#4fd1c5'; break;
+                }
+                
+                logEntry.innerHTML = `[${new Date().toLocaleTimeString()}] `;
+                logEntry.innerHTML += `<span style="color: ${typeColor};">${message}:</span> `;
+                logEntry.innerHTML += `<span style="color: white;">${JSON.stringify(value)}</span>`;
+                logEntry.innerHTML += ` <span style="color: #a0aec0;">(type: ${type})</span>`;
+                
+                this.consoleElement.appendChild(logEntry);
+                this.consoleElement.scrollTop = this.consoleElement.scrollHeight;
+            }
+
+            // Инициализация
+            init() {
+                this.#log('Приложение запущено', APP_NAME, 'string');
+                this.#log('Версия', APP_VERSION, 'string');
+            }
+
+            // 3. МЕТОДЫ ДЛЯ РАБОТЫ СО СТРОКАМИ (STRING)
+            showStringExample() {
+                // Разные способы создания строк
+                const str1 = 'Обычная строка';
+                const str2 = "Строка в двойных кавычках";
+                const str3 = `Шаблонная строка: ${2 + 2}`;
+                
+                document.getElementById('stringDisplay').innerHTML = `
+                    '${str1}'<br>
+                    "${str2}"<br>
+                    \`${str3}\`
+                `;
+                
+                this.#log('String пример', str1, 'string');
+                this.#log('String шаблон', str3, 'string');
+            }
+
+            stringOperations() {
+                const text = 'JavaScript';
+                const result = text.length; // длина
+                const upper = text.toUpperCase(); // верхний регистр
+                const lower = text.toLowerCase(); // нижний регистр
+                const slice = text.slice(0, 4); // обрезка
+                const concat = text + ' Programming'; // конкатенация
+                
+                document.getElementById('stringDisplay').innerHTML = `
+                    Исходная строка: '${text}'<br>
+                    Длина: ${result}<br>
+                    Верхний регистр: ${upper}<br>
+                    Нижний регистр: ${lower}<br>
+                    Срез: ${slice}<br>
+                    Конкатенация: ${concat}
+                `;
+                
+                this.#log('String операции', {length: result, upper, lower, slice}, 'object');
+            }
+
+            // 4. МЕТОДЫ ДЛЯ РАБОТЫ С ЧИСЛАМИ (NUMBER)
+            showNumberExample() {
+                const int = 42;
+                const float = 3.14159;
+                const negative = -10;
+                const exponential = 2.5e3; // 2500
+                const special = NaN; // Not a Number
+                const infinity = Infinity;
+                
+                document.getElementById('numberDisplay').innerHTML = `
+                    Целое число: ${int}<br>
+                    Дробное: ${float}<br>
+                    Отрицательное: ${negative}<br>
+                    Экспоненциальное: ${exponential}<br>
+                    NaN: ${special}<br>
+                    Infinity: ${infinity}
+                `;
+                
+                this.#log('Number примеры', {int, float, negative, exponential}, 'object');
+            }
+
+            numberOperations() {
+                const a = 15;
+                const b = 4;
+                
+                const sum = a + b;
+                const difference = a - b;
+                const product = a * b;
+                const quotient = a / b;
+                const remainder = a % b;
+                const power = a ** b;
+                
+                document.getElementById('numberDisplay').innerHTML = `
+                    a = ${a}, b = ${b}<br>
+                    Сложение: ${a} + ${b} = ${sum}<br>
+                    Вычитание: ${a} - ${b} = ${difference}<br>
+                    Умножение: ${a} * ${b} = ${product}<br>
+                    Деление: ${a} / ${b} = ${quotient}<br>
+                    Остаток: ${a} % ${b} = ${remainder}<br>
+                    Возведение в степень: ${a} ** ${b} = ${power}
+                `;
+                
+                this.#log('Number операции', {sum, difference, product, quotient}, 'object');
+            }
+
+            // 5. МЕТОДЫ ДЛЯ РАБОТЫ С BOOLEAN
+            showBooleanExample() {
+                const isTrue = true;
+                const isFalse = false;
+                const isGreater = 10 > 5;
+                const isEqual = 5 === 5;
+                const isLess = 3 < 2;
+                
+                document.getElementById('booleanDisplay').innerHTML = `
+                    Прямое true: ${isTrue}<br>
+                    Прямое false: ${isFalse}<br>
+                    10 > 5: ${isGreater}<br>
+                    5 === 5: ${isEqual}<br>
+                    3 < 2: ${isLess}
+                `;
+                
+                this.#log('Boolean примеры', {isTrue, isFalse, isGreater}, 'object');
+            }
+
+            booleanOperations() {
+                const a = true;
+                const b = false;
+                
+                const and = a && b;
+                const or = a || b;
+                const not = !a;
+                const xor = (a || b) && !(a && b);
+                
+                document.getElementById('booleanDisplay').innerHTML = `
+                    a = true, b = false<br>
+                    AND (a && b): ${and}<br>
+                    OR (a || b): ${or}<br>
+                    NOT (!a): ${not}<br>
+                    XOR: ${xor}
+                `;
+                
+                this.#log('Boolean операции', {and, or, not, xor}, 'object');
+            }
+
+            // 6. МЕТОДЫ ДЛЯ РАБОТЫ С UNDEFINED
+            showUndefinedExample() {
+                let undefinedVar;
+                let undefinedObj = {};
+                
+                document.getElementById('undefinedDisplay').innerHTML = `
+                    Неинициализированная переменная: ${undefinedVar}<br>
+                    Несуществующее свойство: ${undefinedObj.nonExistent}<br>
+                    Тип undefined: ${typeof undefinedVar}<br>
+                    Явное undefined: ${undefined}
+                `;
+                
+                this.#log('Undefined пример', undefinedVar, 'undefined');
+            }
+
+            // 7. МЕТОДЫ ДЛЯ РАБОТЫ С NULL
+            showNullExample() {
+                const nullVar = null;
+                const objectWithNull = {value: null};
+                
+                document.getElementById('nullDisplay').innerHTML = `
+                    Явный null: ${nullVar}<br>
+                    Объект с null: ${JSON.stringify(objectWithNull)}<br>
+                    Тип null (особенность JS): ${typeof nullVar}<br>
+                    null == undefined: ${nullVar == undefined}
+                `;
+                
+                this.#log('Null пример', nullVar, 'object');
+            }
+
+            // 8. МЕТОДЫ ДЛЯ РАБОТЫ С ОБЪЕКТАМИ
+            showObjectExample() {
+                const person = {
+                    firstName: 'Анна',
+                    lastName: 'Иванова',
+                    age: 25,
+                    city: 'Москва',
+                    isStudent: false
+                };
+                
+                const car = new Object();
+                car.brand = 'Toyota';
+                car.model = 'Camry';
+                car.year = 2023;
+                
+                document.getElementById('objectDisplay').innerHTML = `
+                    Объект person: ${JSON.stringify(person, null, 2)}<br><br>
+                    Объект car: ${JSON.stringify(car, null, 2)}<br><br>
+                    Доступ к свойству: ${person.firstName}
+                `;
+                
+                this.#log('Object пример', person, 'object');
+            }
+
+            objectOperations() {
+                const user = {
+                    name: 'Иван',
+                    age: 30
+                };
+                
+                // Добавление свойства
+                user.email = 'ivan@example.com';
+                
+                // Изменение свойства
+                user.age = 31;
+                
+                // Удаление свойства
+                const userCopy = {...user};
+                delete userCopy.age;
+                
+                document.getElementById('objectDisplay').innerHTML = `
+                    Исходный объект: ${JSON.stringify(user)}<br>
+                    Свойства: ${Object.keys(user)}<br>
+                    Значения: ${Object.values(user)}<br>
+                    Объект без age: ${JSON.stringify(userCopy)}<br>
+                    Есть свойство name? ${'name' in user}
+                `;
+                
+                this.#log('Object операции', user, 'object');
+            }
+
+            // 9. МЕТОДЫ ДЛЯ РАБОТЫ С МАССИВАМИ
+            showArrayExample() {
+                const numbers = [1, 2, 3, 4, 5];
+                const fruits = ['яблоко', 'банан', 'апельсин'];
+                const mixed = [1, 'текст', true, null, {x: 5}];
+                
+                document.getElementById('arrayDisplay').innerHTML = `
+                    Числа: [${numbers}]<br>
+                    Фрукты: [${fruits}]<br>
+                    Смешанный: ${JSON.stringify(mixed)}<br>
+                    Длина массива: ${numbers.length}
+                `;
+                
+                this.#log('Array пример', {numbers, fruits}, 'object');
+            }
+
+            arrayOperations() {
+                const arr = [1, 2, 3, 4, 5];
+                
+                const push = [...arr, 6];
+                const pop = arr.slice(0, -1);
+                const map = arr.map(x => x * 2);
+                const filter = arr.filter(x => x > 3);
+                const reduce = arr.reduce((sum, x) => sum + x, 0);
+                const find = arr.find(x => x > 2);
+                
+                document.getElementById('arrayDisplay').innerHTML = `
+                    Исходный: [${arr}]<br>
+                    Добавить 6: [${push}]<br>
+                    Без последнего: [${pop}]<br>
+                    Умножить на 2: [${map}]<br>
+                    Больше 3: [${filter}]<br>
+                    Сумма: ${reduce}<br>
+                    Первый > 2: ${find}
+                `;
+                
+                this.#log('Array операции', {push, map, filter, reduce}, 'object');
+            }
+
+            // 10. МЕТОДЫ ДЛЯ РАБОТЫ С ФУНКЦИЯМИ
+            showFunctionExample() {
+                // Function Declaration
+                function sum(a, b) {
+                    return a + b;
+                }
+                
+                // Function Expression
+                const multiply = function(a, b) {
+                    return a * b;
+                };
+                
+                // Arrow Function
+                const divide = (a, b) => a / b;
+                
+                // Функция высшего порядка
+                function operate(a, b, operation) {
+                    return operation(a, b);
+                }
+                
+                document.getElementById('functionDisplay').innerHTML = `
+                    sum(5, 3) = ${sum(5, 3)}<br>
+                    multiply(4, 2) = ${multiply(4, 2)}<br>
+                    divide(10, 2) = ${divide(10, 2)}<br>
+                    operate(6, 2, multiply) = ${operate(6, 2, multiply)}
+                `;
+                
+                this.#log('Function пример', sum(5, 3), 'number');
+            }
+
+            // 11. МЕТОДЫ ДЛЯ РАБОТЫ С SYMBOL
+            showSymbolExample() {
+                const sym1 = Symbol('id');
+                const sym2 = Symbol('id');
+                
+                const obj = {
+                    [sym1]: 'значение 1',
+                    [sym2]: 'значение 2'
+                };
+                
+                document.getElementById('symbolDisplay').innerHTML = `
+                    Symbol('id'): ${sym1.toString()}<br>
+                    sym1 === sym2: ${sym1 === sym2}<br>
+                    Объект с Symbol ключами: ${JSON.stringify(obj)}<br>
+                    Тип Symbol: ${typeof sym1}
+                `;
+                
+                this.#log('Symbol пример', 'Symbol(id)', 'symbol');
+            }
+
+            // 12. МЕТОДЫ ДЛЯ РАБОТЫ С BIGINT
+            showBigIntExample() {
+                const big1 = 9007199254740991n;
+                const big2 = BigInt(123);
+                const big3 = BigInt('456789012345678901234567890');
+                
+                const sum = big1 + 1n;
+                
+                document.getElementById('bigIntDisplay').innerHTML = `
+                    BigInt литерал: ${big1}<br>
+                    BigInt из числа: ${big2}<br>
+                    BigInt из строки: ${big3}<br>
+                    ${big1} + 1n = ${sum}<br>
+                    Тип BigInt: ${typeof big1}
+                `;
+                
+                this.#log('BigInt пример', big1.toString(), 'bigint');
+            }
+        }
+
+        // 13. СОЗДАНИЕ ЭКЗЕМПЛЯРА КЛАССА
+        const demoTypes = new DataTypesDemo();
+
+        // 14. ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ
+        (function initializeDemo() {
+            console.log(`${APP_NAME} v${APP_VERSION} загружен`);
+            demoTypes.showStringExample();
+            demoTypes.showNumberExample();
+            demoTypes.showBooleanExample();
+        })();
+
+        // 15. ОБРАБОТЧИКИ СОБЫТИЙ
+        window.addEventListener('load', () => {
+            console.log('Страница полностью загружена');
+        });
+
+        // 16. ЭКСПОРТ (для модульной системы)
+        if (typeof module !== 'undefined' && module.exports) {
+            module.exports = { DataTypesDemo, demoTypes };
+        }
+    </script>
+</body>
+</html>
